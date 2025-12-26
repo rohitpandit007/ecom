@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | SwiftShop India</title>
+    <link rel="stylesheet" href="css/global.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-wrapper">
+            <a href="index.html" class="logo">Swift<strong>Shop</strong></a>
+        </div>
+    </header>
+
+    <main class="container checkout-container">
+        <div id="checkout-form-container">
+            <header class="checkout-header">
+                <h1>Delivery Details</h1>
+                <p>Please provide your shipping information below.</p>
+            </header>
+
+            <form id="pay-form">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="e.g. John Doe" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" placeholder="e.g. +91 98765 43210" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Full Address</label>
+                    <textarea placeholder="e.g. 123 Green Street, Bangalore, KA" required></textarea>
+                </div>
+
+                <div class="payment-overview">
+                    <p><strong>Payment Method:</strong> Cash on Delivery (COD)</p>
+                    <p class="helper-text">Pay securely at your doorstep.</p>
+                </div>
+
+                <button type="submit" class="btn-primary checkout-btn">Confirm Order</button>
+            </form>
+        </div>
+
+        <div id="success-message" class="hidden success-card">
+            <div class="success-icon">✓</div>
+            <h1>Order Successful!</h1>
+            <p style="margin: 1rem 0;">Your order has been placed successfully and will be delivered within 3-5 working
+                days.</p>
+            <a href="index.html" class="btn-primary"
+                style="display:inline-block; text-decoration:none; padding: 0.8rem 2rem;">Continue Shopping</a>
+        </div>
+    </main>
+
+    <script type="module">
+        import { clearCart } from './js/cart.js';
+
+        document.getElementById('pay-form').onsubmit = (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            btn.disabled = true;
+            btn.textContent = "Processing...";
+
+            setTimeout(() => {
+                clearCart();
+                document.getElementById('checkout-form-container').classList.add('hidden');
+                document.getElementById('success-message').classList.remove('hidden');
+            }, 1500);
+        };
+    </script>
+</body>
+
+</html>
